@@ -1,122 +1,175 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useRef, useState } from "react";
+import { DEFAULT_FILTERS, DEFAULT_SELF } from "../../shared/catalog.mjs";
+import { useDemo } from "./hooks/useDemo";
+import { ROUTES, useRoute } from "./hooks/useRoute";
+import AppShell from "./components/AppShell";
+import AppDialogs from "./components/AppDialogs";
+import Landing from "./pages/Landing";
+import Discover from "./pages/Discover";
+import Matches from "./pages/Matches";
+import ProfilePage from "./pages/ProfilePage";
+import "./App.css";
 
-function App() {
-  const [count, setCount] = useState(0)
-
+export default function App() {
+  const demo = useDemo();
+  const { page, go } = useRoute();
+  const [filters, setFilters] = useState(DEFAULT_FILTERS);
+  const [modal, setModal] = useState(null);
+  const [leaving, setLeaving] = useState(null);
+  const [notice, setNotice] = useState("");
+  const deciding = useRef(false);
+  const {
+    profiles = [],
+    decisions = {},
+    matches = [],
+    self = DEFAULT_SELF,
+    canUndo = false,
+  } = demo.data || {};
+  const visible = profiles.filter(
+    (p) =>
+      !decisions[p.id] &&
+      (filters.campus === "all" || p.campus === filters.campus) &&
+      (filters.interest === "all" || p.interests.includes(filters.interest)) &&
+      p.age >= filters.minAge &&
+      p.age <= filters.maxAge,
+  );
+  const current = visible[0];
+  const open = (value) => setModal({ ...value, page });
+  const close = () => setModal(null);
+  function navigate(next) {
+    close();
+    go(next);
+  }
+  async function decide(decision) {
+    if (!current || deciding.current || demo.busy || modal?.page === page)
+      return;
+    const profile = current;
+    deciding.current = true;
+    setLeaving(decision);
+    try {
+      const next = await demo.decide(profile.id, decision);
+      const matched = next.matches.some((p) => p.id === profile.id);
+      setNotice(
+        matched
+          ? `Du hast ein Demo-Match mit ${profile.name}.`
+          : decision === "like"
+            ? `Like für ${profile.name} gespeichert.`
+            : `${profile.name} übersprungen.`,
+      );
+      if (matched && window.location.hash === ROUTES.discover)
+        setModal({ type: "match", profile, page: "discover" });
+    } catch {
+      /* useDemo zeigt den konkreten Fehler; das Profil bleibt verfügbar. */
+    } finally {
+      setLeaving(null);
+      deciding.current = false;
+    }
+  }
+  async function undo() {
+    try {
+      await demo.undo();
+      setNotice(
+        "Letzte Entscheidung und ein daraus entstandenes Match wurden zurückgenommen.",
+      );
+    } catch {
+      /* Fehlerbanner */
+    }
+  }
+  async function reset() {
+    if (demo.busy) return;
+    try {
+      await demo.reset();
+      setFilters(DEFAULT_FILTERS);
+      navigate("discover");
+      setNotice("Neue Runde: Alle Beispielprofile sind wieder da.");
+    } catch {
+      /* Fehlerbanner */
+    }
+  }
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <AppShell
+      page={page}
+      navigate={navigate}
+      self={self}
+      matches={matches}
+      reset={reset}
+      busy={demo.busy}
+      openDetails={(profile) => open({ type: "details", profile })}
+    >
+      <div
+        className="sr-only"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        {notice}
+      </div>
+      {demo.error && (
+        <div className="app-alert" role="alert">
+          <p>{demo.error}</p>
+          <button className="text-button" onClick={demo.retry}>
+            Stand neu laden
+          </button>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      )}
+      {page === "home" && <Landing navigate={navigate} />}
+      {!demo.data && page !== "home" && page !== "notfound" && !demo.error && (
+        <p className="loading-message" role="status">
+          Die Demo wird geladen …
+        </p>
+      )}
+      {demo.data && page === "discover" && (
+        <Discover
+          current={current}
+          count={visible.length}
+          filters={filters}
+          openFilters={() => {
+            if (!demo.busy) open({ type: "filters" });
+          }}
+          leaving={leaving}
+          decide={decide}
+          undo={undo}
+          canUndo={canUndo && !demo.busy}
+          reset={reset}
+          clearFilters={() => setFilters(DEFAULT_FILTERS)}
+          openDetails={() => open({ type: "details", profile: current })}
+        />
+      )}
+      {demo.data && page === "matches" && (
+        <Matches
+          matches={matches}
+          self={self}
+          navigate={navigate}
+          openProfile={(profile) => open({ type: "details", profile })}
+        />
+      )}
+      {demo.data && page === "profile" && (
+        <ProfilePage
+          key={self.id}
+          self={self}
+          save={demo.save}
+          busy={demo.busy}
+        />
+      )}
+      {page === "notfound" && (
+        <section className="content-page">
+          <h1>Diese Seite gibt es nicht.</h1>
+          <button className="button primary" onClick={() => navigate("home")}>
+            Zur Startseite
+          </button>
+        </section>
+      )}
+      <AppDialogs
+        modal={modal?.page === page ? modal : null}
+        close={close}
+        filters={filters}
+        self={self}
+        navigate={navigate}
+        applyFilters={(next) => {
+          setFilters(next);
+          close();
+        }}
+      />
+    </AppShell>
+  );
 }
-
-export default App
