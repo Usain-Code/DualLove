@@ -1,12 +1,17 @@
 {
   "name": "duallove",
   "version": "1.0.0",
-  "description": "",
+  "description": "DualLove – lokaler DHBW-Dating-Prototyp",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "npm run dev --workspace=client",
-    "build": "npm run build --workspace=client"
+    "dev": "node scripts/dev.mjs",
+    "build": "npm run build --workspace=client",
+    "start": "node server/index.js",
+    "lint": "npm run lint --workspace=client",
+    "test": "node --test server/test/*.test.js",
+    "test:e2e": "playwright test",
+    "format": "prettier --write \"client/src/**/*.{js,jsx,css}\" \"server/**/*.js\" \"shared/*.mjs\" \"scripts/*.mjs\" \"tests/**/*.cjs\" \"*.{json,cjs}\" \"client/*.{json,js,html}\" \"docs/*.md\" README.md .github/workflows/checks.yml",
+    "format:check": "prettier --check \"client/src/**/*.{js,jsx,css}\" \"server/**/*.js\" \"shared/*.mjs\" \"scripts/*.mjs\" \"tests/**/*.cjs\" \"*.{json,cjs}\" \"client/*.{json,js,html}\" \"docs/*.md\" README.md .github/workflows/checks.yml"
   },
   "keywords": [],
   "author": "",
@@ -14,6 +19,14 @@
   "type": "commonjs",
   "private": true,
   "workspaces": [
-    "client"
-  ]
+    "client",
+    "server"
+  ],
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "prettier": "^3.10.1"
+  }
 }

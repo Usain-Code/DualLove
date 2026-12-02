@@ -1799,3 +1799,112 @@ textarea {
     font-size: 11px;
   }
 }
+
+/* Gemeinsame Zustände und das wettergestützte Date-Feature. */
+.nav-item {
+  text-decoration: none;
+}
+.main-shell,
+main,
+.weather-panel,
+.weather-heading > div {
+  min-width: 0;
+}
+.main-footer {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.app-alert {
+  margin: 20px;
+  padding: 18px 22px;
+  background: #fff0f3;
+  border: 1px solid #efb9c3;
+  border-radius: 12px;
+}
+.app-alert p {
+  margin-bottom: 8px;
+}
+.loading-message {
+  margin: 40px;
+}
+.weather-panel {
+  margin-top: 40px;
+  padding: 28px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.weather-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: start;
+}
+.weather-heading h2 {
+  font-size: 24px;
+}
+.weather-heading label {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+.weather-heading select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+}
+.weather-days {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.weather-days article {
+  min-width: 0;
+  padding: 18px;
+  border-radius: 12px;
+  background: #f7f7f8;
+}
+.weather-days h3 {
+  font-size: 15px;
+}
+.weather-days strong {
+  font-size: 14px;
+}
+.weather-days p {
+  font-size: 13px;
+  line-height: 1.65;
+  margin: 12px 0 0;
+}
+.weather-panel .page-note {
+  overflow-wrap: anywhere;
+}
+.weather-error {
+  line-height: 1.7;
+}
+@media (max-width: 1150px) {
+  .weather-days {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .weather-panel {
+    padding: 20px;
+  }
+  .mobile-nav {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .weather-heading {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .weather-heading > div {
+    width: 100%;
+  }
+  .mobile-nav .nav-item {
+    padding: 10px 8px;
+    min-width: 0;
+    font-size: 10px;
+  }
+}
