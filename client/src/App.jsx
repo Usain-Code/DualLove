@@ -1,3 +1,10 @@
+/*
+ * Die zentrale React-Komponente verbindet Seiten, Daten-Hooks und Dialoge und hält
+ * lokale Zustände wie Filter und die aktuell offene Meldung. Ihre Ereignisfunktionen
+ * steuern Likes, Überspringen, Rückgängig und Demo-Reset und reagieren auf die vom
+ * Backend zurückgegebenen Daten.
+ */
+
 import { useRef, useState } from "react";
 import { DEFAULT_FILTERS, DEFAULT_SELF } from "../../shared/catalog.mjs";
 import { useDemo } from "./hooks/useDemo";

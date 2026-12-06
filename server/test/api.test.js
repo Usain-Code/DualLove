@@ -1,3 +1,10 @@
+/*
+ * Prüft automatisiert API-Validierung, einzelne und gegenseitige Likes, Undo und Reset
+ * sowie die Speicherung beim erneuten Öffnen der Datenbank. Die Wettertests verwenden
+ * kontrollierte Antworten, um Verarbeitung, Cache und Fehlerfälle reproduzierbar zu
+ * testen.
+ */
+
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, rmSync } from "node:fs";

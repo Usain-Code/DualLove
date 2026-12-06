@@ -1,3 +1,9 @@
+/*
+ * Zeigt die vom Backend ermittelten gegenseitigen Matches als anklickbare
+ * Profilkacheln oder eine Erklärung, wenn noch keine Matches bestehen. Zusätzlich
+ * bindet sie die Wetter- und Date-Ideen-Komponente ein.
+ */
+
 import Photo from "../components/Photo";
 import Icon from "../components/Icon";
 import DateWeather from "../components/DateWeather";

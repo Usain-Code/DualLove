@@ -1,3 +1,9 @@
+<!--
+Zentrale Anleitung zu Installation, Startbefehlen, Architektur und API der DualLove-
+Anwendung. Sie beschreibt außerdem den Datenfluss und einen möglichen Ablauf für die
+Prüfungsdemo.
+-->
+
 # DualLove
 
 Eine responsive Dating-SPA für volljährige DHBW-Studierende. Der lokale Prüfungsprototyp bietet eine Landingpage, Profilfilter, Wischgesten, Likes, gegenseitige Matches und ein bearbeitbares Demo-Profil. Eine Wettervorhersage schlägt passende Date-Aktivitäten am Studienort vor.

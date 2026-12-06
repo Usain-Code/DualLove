@@ -1,3 +1,9 @@
+/*
+ * Startet beim Aufruf von npm run dev sowohl Vite für die Oberfläche als auch den
+ * Node-Server für die API. Es prüft die Node-Version und kümmert sich darum, die
+ * beiden Prozesse bei Fehlern oder beim Beenden zu stoppen.
+ */
+
 import { spawn } from "node:child_process";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";

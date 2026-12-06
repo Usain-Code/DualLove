@@ -1,3 +1,10 @@
+/*
+ * Erzeugt die SQLite-Tabellen, fügt anfängliche Demo-Daten ein und kapselt das Lesen
+ * und Speichern von Profilen und Entscheidungen. Eine SQL-Abfrage ermittelt Matches
+ * aus zwei gegenseitigen Likes; weitere Funktionen setzen die letzte Entscheidung oder
+ * die Demo zurück.
+ */
+
 import { DatabaseSync } from "node:sqlite";
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";

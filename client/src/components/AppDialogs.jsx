@@ -1,3 +1,9 @@
+/*
+ * Entscheidet anhand des übergebenen Dialogzustands, ob der Filterdialog, ein
+ * vollständiges Profil oder ein neuer Match angezeigt wird. Sie setzt dafür kleinere
+ * Komponenten zusammen und bekommt Schließen und Navigation als Funktionen übergeben.
+ */
+
 import Dialog from "./Dialog";
 import FilterDialog from "./FilterDialog";
 import ProfileDetails from "./ProfileDetails";

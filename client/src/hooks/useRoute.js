@@ -1,3 +1,9 @@
+/*
+ * Ordnet URL-Hashes wie #/entdecken einer Ansicht zu und reagiert auf Änderungen durch
+ * Navigation oder Browser-Zurück. Dazu verbindet der Hook React über
+ * useSyncExternalStore mit dem hashchange-Ereignis des Browsers.
+ */
+
 import { useSyncExternalStore } from "react";
 export const ROUTES = {
   home: "#/",

@@ -1,3 +1,9 @@
+/*
+ * Zeigt das aktuelle Profil als Karte und verarbeitet horizontales Ziehen mit Maus
+ * oder Touch sowie die Pfeiltasten. Bei ausreichender Wischbewegung meldet sie like
+ * oder skip an die App; das Speichern selbst übernimmt sie nicht.
+ */
+
 import { useRef, useState } from "react";
 import Photo from "./Photo";
 import Icon from "./Icon";

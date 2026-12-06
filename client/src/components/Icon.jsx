@@ -1,3 +1,9 @@
+/*
+ * Zeichnet ein gewünschtes Symbol wie Herz, Filter, Pfeil oder Häkchen anhand seines
+ * Namens als SVG. Die einzelnen Symbole sind als Pfaddefinitionen in dieser Datei
+ * hinterlegt.
+ */
+
 export default function Icon({ name, className = "" }) {
   const paths = {
     cards: "m5 5 11-2 4 15-11 3L5 5ZM4 9l-2 1 3 11 3-1",

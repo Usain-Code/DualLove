@@ -1,3 +1,10 @@
+/*
+ * Lädt den gemeinsamen Demo-Stand vom Backend und stellt React-Zustände für Daten,
+ * Fehler und laufende Änderungen bereit. Seine Funktionen senden Entscheidungen,
+ * Profiländerungen, Rückgängig und Reset an die API und übernehmen deren Antworten in
+ * den State.
+ */
+
 import { useEffect, useRef, useState } from "react";
 import { request } from "../api";
 export function useDemo() {

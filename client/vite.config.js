@@ -1,3 +1,9 @@
+/*
+ * Konfiguriert Vite mit dem React-Plugin und dem lokalen Frontend-Port 5173. Während
+ * der Entwicklung leitet ein Proxy Anfragen unter /api an den Backend-Port 3001
+ * beziehungsweise den eingestellten API_PORT weiter.
+ */
+
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 

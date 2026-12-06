@@ -1,3 +1,7 @@
+# Ergänzt die Git-Ausschlussregeln für den Client-Ordner, beispielsweise für
+# Logdateien, lokale Pakete und Editor-Einstellungen. Sie wird von Git berücksichtigt
+# und ist kein Anwendungscode.
+
 # Logs
 logs
 *.log

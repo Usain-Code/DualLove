@@ -1,3 +1,9 @@
+/*
+ * Erzeugt die vier Navigationslinks und markiert die aktuell ausgewählte Ansicht sowie
+ * gegebenenfalls die Match-Anzahl. Dieselbe Komponente wird für die Desktop-
+ * Seitenleiste und die mobile Navigation verwendet.
+ */
+
 import Icon from "./Icon";
 import { ROUTES } from "../hooks/useRoute";
 const NAV = [

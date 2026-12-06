@@ -1,3 +1,9 @@
+/*
+ * Definiert globale Grundlagen wie Schrift, Grundfarben, Größenberechnung und
+ * sichtbare Tastatur-Fokusmarkierungen. Sie berücksichtigt außerdem die
+ * Systemeinstellung für reduzierte Animationen.
+ */
+
 :root {
   font-family:
     "Avenir Next",

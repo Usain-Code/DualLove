@@ -1,3 +1,9 @@
+/*
+ * Enthält die sechs mitgelieferten fiktiven Beispielprofile einschließlich Interessen,
+ * Texten und Bildpfaden. server/database.js verwendet diese Daten, um neue Datenbanken
+ * zu befüllen.
+ */
+
 const photo = (name) => `duallove/${name}.jpg`;
 export const PROFILES = [
   {

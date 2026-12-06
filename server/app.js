@@ -1,3 +1,10 @@
+/*
+ * Definiert die HTTP-Endpunkte für Gesundheitscheck, Demo-Daten, Profil,
+ * Entscheidungen, Rückgängig, Reset und Wetter. Sie prüft Anfragen und nutzt den
+ * übergebenen Datenbank-Store und Wetterdienst, statt selbst SQL-Anweisungen zu
+ * enthalten.
+ */
+
 import express from "express";
 import { existsSync } from "node:fs";
 import { CAMPUSES, validateProfile } from "../shared/catalog.mjs";

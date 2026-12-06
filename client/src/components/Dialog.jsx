@@ -1,3 +1,9 @@
+/*
+ * Stellt die gemeinsame Hülle für modale Fenster mit dem nativen HTML-dialog-Element
+ * bereit. Sie öffnet das Fenster und verbindet Schließen-Button, Escape-Taste und
+ * Klick auf den Hintergrund mit der übergebenen Schließfunktion.
+ */
+
 import { useEffect, useRef } from "react";
 import Icon from "./Icon";
 export default function Dialog({ title, onClose, children, className = "" }) {

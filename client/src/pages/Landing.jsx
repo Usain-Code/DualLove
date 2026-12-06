@@ -1,3 +1,9 @@
+/*
+ * Zeigt die Startseite mit Ziel der App, einer Erklärung in drei Schritten und dem
+ * Button zum Entdecken. Sie führt keine Datenbankabfragen aus, sondern erhält die
+ * Navigationsfunktion von der App.
+ */
+
 import Icon from "../components/Icon";
 export default function Landing({ navigate }) {
   return (

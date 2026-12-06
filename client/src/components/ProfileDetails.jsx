@@ -1,3 +1,9 @@
+/*
+ * Zeigt zusätzliche Angaben eines übergebenen Profils wie Antwort auf eine
+ * Profilfrage, Interessen, Biografie und Date-Vorschlag. Dieselbe Darstellung wird in
+ * der Entdecken-Ansicht und im Profildialog verwendet.
+ */
+
 import Icon from "./Icon";
 export default function ProfileDetails({ profile }) {
   return (

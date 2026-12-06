@@ -1,3 +1,9 @@
+/*
+ * Öffnet die SQLite-Datenbank, erzeugt die Express-App und startet den lokalen
+ * Backend-Server. Nach einem Frontend-Build stellt diese App zusätzlich die Dateien
+ * aus client/dist bereit; beim Beenden wird die Datenbank geschlossen.
+ */
+
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { openStore } from "./database.js";

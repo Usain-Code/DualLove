@@ -1,3 +1,9 @@
+<!--
+Ordnet die Umsetzung den Bewertungskriterien zu und nennt manuelle Kontrollen vor der
+Abgabe. Sie beschreibt außerdem die Prüfungen durch API- und Browsertests und erinnert
+an die eigene Code-Erklärung.
+-->
+
 # Zuordnung zur Portfolio-Prüfung
 
 Basis: korrigierte Aufgabenstellung, Bewertungstabelle auf Seite 13. Die regulären Einzelpositionen ergeben 40 Punkte; Datenbank (bis 3), externe API (bis 3) und Validierung (bis 2) sind zusätzlich als Bonus aufgeführt. Die Anrechnung des Bonus muss der Dozent klären. Die Umsetzung allein garantiert keine bestimmte Punktzahl.

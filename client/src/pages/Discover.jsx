@@ -1,3 +1,9 @@
+/*
+ * Setzt die Entdecken-Ansicht aus Profilkarte, Profildetails, Filterzugang und Like-,
+ * Skip- und Rückgängig-Buttons zusammen. Wenn keine passenden Profile übrig sind,
+ * zeigt sie einen passenden Leerzustand mit nächsten Handlungsmöglichkeiten.
+ */
+
 import SwipeCard from "../components/SwipeCard";
 import ProfileDetails from "../components/ProfileDetails";
 import HeartMark from "../components/HeartMark";

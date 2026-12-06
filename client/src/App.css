@@ -1,3 +1,9 @@
+/*
+ * Gestaltet die eigentliche Oberfläche mit Seitenleiste, Profilkarten, Formularen,
+ * Dialogen, Wetteranzeige und Animationen. Bildschirmabhängige CSS-Regeln passen die
+ * Anordnung für Handy, Tablet und Desktop an.
+ */
+
 #root {
   min-height: 100svh;
 }

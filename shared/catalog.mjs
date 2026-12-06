@@ -1,3 +1,9 @@
+/*
+ * Enthält die gemeinsamen Studienorte samt Koordinaten, Interessen und Standardwerte
+ * für Profil und Filter. Die Funktion validateProfile prüft Profilangaben nach
+ * denselben Regeln im Frontend und im Backend.
+ */
+
 // Gemeinsam von Formularen und Servervalidierung verwendet.
 export const LOCATIONS = {
   Lörrach: { latitude: 47.6148, longitude: 7.6646 },

@@ -1,3 +1,9 @@
+/*
+ * Baut den wiederverwendbaren Seitenrahmen aus Logo, Navigation, Seitenleiste,
+ * Kopfbereich, Hauptinhalt und Fußbereich. Bei einem Ansichtswechsel aktualisiert sie
+ * den Browser-Titel und setzt den Fokus auf den Hauptinhalt.
+ */
+
 import { useEffect, useRef } from "react";
 import HeartMark from "./HeartMark";
 import Icon from "./Icon";

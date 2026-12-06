@@ -1,3 +1,10 @@
+/*
+ * Bedient die echte Oberfläche mit Playwright in Chromium und prüft unter anderem
+ * Navigation, Filter, Matches, Profiländerungen und Wischgesten. Außerdem kontrolliert
+ * sie das Layout bei vier Bildschirmbreiten; die Antworten der Wetteranzeige werden in
+ * den gezielten Wetter- und Layouttests simuliert.
+ */
+
 const { test, expect } = require("@playwright/test");
 const self = {
   name: "Du",

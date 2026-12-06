@@ -1,3 +1,9 @@
+/*
+ * Lädt über das eigene Backend die Wettervorhersage für einen auswählbaren Studienort
+ * und zeigt daraus abgeleitete Date-Ideen. Sie behandelt Ladezustand, Fehler,
+ * Wiederholen und gekennzeichnete ältere Daten und zeigt die Wetterquelle an.
+ */
+
 import { useEffect, useState } from "react";
 import { CAMPUSES } from "../../../shared/catalog.mjs";
 import { request } from "../api";

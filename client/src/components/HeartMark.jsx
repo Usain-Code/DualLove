@@ -1,3 +1,8 @@
+/*
+ * Zeichnet das facettierte Herzlogo direkt mit SVG-Flächen. Dadurch können
+ * verschiedene Stellen der Oberfläche dasselbe Logo ohne separate Bilddatei verwenden.
+ */
+
 export default function HeartMark() {
   return (
     <svg className="heart-mark" viewBox="0 0 100 90" aria-hidden="true">

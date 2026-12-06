@@ -1,3 +1,9 @@
+/*
+ * Konfiguriert die Browsertests: Testordner, Browseroptionen, Zeitlimits und den
+ * automatisch gestarteten Entwicklungsserver. Für diesen Testserver wählt die Datei
+ * eine eigene Datenbank, damit die normalen Demo-Daten unberührt bleiben.
+ */
+
 const { defineConfig } = require("@playwright/test");
 const path = require("node:path");
 module.exports = defineConfig({

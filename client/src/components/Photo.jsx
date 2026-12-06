@@ -1,3 +1,9 @@
+/*
+ * Lädt das zum übergebenen Profil gehörende Bild über dessen relativen Bildpfad. Wenn
+ * das Bild nicht geladen werden kann, zeigt die Komponente stattdessen einen
+ * Platzhalter mit dem Anfangsbuchstaben des Namens.
+ */
+
 import { useState } from "react";
 export default function Photo({ profile, className = "" }) {
   const [failed, setFailed] = useState(false);

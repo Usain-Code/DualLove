@@ -1,3 +1,8 @@
+# Lässt GitHub nach einem Push oder Pull Request Pakete installieren sowie
+# Formatierung, Codeprüfung, API-Tests, Build und Browsertests ausführen. Die Datei
+# gehört zur automatischen Qualitätskontrolle und wird beim normalen App-Start nicht
+# ausgeführt.
+
 name: DualLove checks
 on: [push, pull_request]
 jobs:

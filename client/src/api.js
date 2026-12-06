@@ -1,3 +1,9 @@
+/*
+ * Bündelt die HTTP-Anfragen des Frontends an /api und wandelt JavaScript-Daten beim
+ * Senden in JSON um. Bei Netzwerk- oder Serverfehlern liefert sie verständliche
+ * Fehlermeldungen an die aufrufenden Komponenten.
+ */
+
 export async function request(path, { method = "GET", body, signal } = {}) {
   let response;
   try {

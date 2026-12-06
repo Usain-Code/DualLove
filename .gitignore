@@ -1,3 +1,7 @@
+# Sagt Git, welche erzeugten oder lokalen Dateien nicht in das Repository gehören,
+# etwa npm-Pakete, Builds, Datenbanken und Testausgaben. Die Datei löscht diese Daten
+# nicht, sondern verhindert ihr unbeabsichtigtes Einchecken.
+
 node_modules/
 dist/
 .idea/

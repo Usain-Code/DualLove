@@ -1,3 +1,9 @@
+/*
+ * Hält einen bearbeitbaren Entwurf der Filter für Studienort, Altersbereich und
+ * Interesse. Beim Anwenden prüft sie die Altersreihenfolge und übergibt die Filter an
+ * die App; Zurücksetzen stellt die Standardwerte im Entwurf her.
+ */
+
 import { useState } from "react";
 import {
   CAMPUSES,

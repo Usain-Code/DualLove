@@ -1,3 +1,9 @@
+/*
+ * Verwaltet den bearbeitbaren Entwurf des eigenen Profils und zeigt eine Vorschau der
+ * Eingaben an. Beim Speichern prüft sie die gemeinsamen Validierungsregeln, ruft die
+ * übergebene Speicherfunktion auf und zeigt Erfolg oder Fehler an.
+ */
+
 import { useState } from "react";
 import {
   CAMPUSES,

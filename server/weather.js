@@ -1,3 +1,9 @@
+/*
+ * Ruft die Drei-Tage-Vorhersage bei Open-Meteo ab und leitet aus Temperatur, Regen und
+ * Wind eine Aktivität drinnen oder draußen ab. Ein Cache reduziert wiederholte Abrufe
+ * und erlaubt bei einem Ausfall kurzzeitig ausdrücklich gekennzeichnete ältere Daten.
+ */
+
 import { LOCATIONS } from "../shared/catalog.mjs";
 
 const CACHE_MS = 15 * 60 * 1000;
