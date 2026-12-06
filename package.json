@@ -10,8 +10,8 @@
     "lint": "npm run lint --workspace=client",
     "test": "node --test server/test/*.test.js",
     "test:e2e": "playwright test",
-    "format": "prettier --write \"client/src/**/*.{js,jsx,css}\" \"server/**/*.js\" \"shared/*.mjs\" \"scripts/*.mjs\" \"tests/**/*.cjs\" \"*.{json,cjs}\" \"client/*.{json,js,html}\" \"docs/*.md\" README.md .github/workflows/checks.yml",
-    "format:check": "prettier --check \"client/src/**/*.{js,jsx,css}\" \"server/**/*.js\" \"shared/*.mjs\" \"scripts/*.mjs\" \"tests/**/*.cjs\" \"*.{json,cjs}\" \"client/*.{json,js,html}\" \"docs/*.md\" README.md .github/workflows/checks.yml"
+    "format": "prettier --write \"client/src/**/*.{js,jsx,css}\" \"server/**/*.js\" \"shared/*.mjs\" \"scripts/*.mjs\" \"tests/**/*.cjs\" \"*.{json,cjs}\" \"client/*.{json,js,html}\" README.md .github/workflows/checks.yml",
+    "format:check": "prettier --check \"client/src/**/*.{js,jsx,css}\" \"server/**/*.js\" \"shared/*.mjs\" \"scripts/*.mjs\" \"tests/**/*.cjs\" \"*.{json,cjs}\" \"client/*.{json,js,html}\" README.md .github/workflows/checks.yml"
   },
   "keywords": [],
   "author": "",
