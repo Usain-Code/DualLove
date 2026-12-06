@@ -83,15 +83,3 @@ Die Matches-Ansicht bezieht Wetterdaten von [Open-Meteo](https://open-meteo.com/
 Die freie API ist für nichtkommerzielle Nutzung ohne Schlüssel verfügbar. Wetterdaten werden mit Quellenangabe und Abrufzeit angezeigt (CC BY 4.0). Das Backend speichert Ergebnisse 15 Minuten im Speicher zwischen. Bei einem Ausfall werden höchstens eine Stunde alte Daten ausdrücklich als letzte verfügbare Vorhersage gekennzeichnet. Ohne verfügbare Daten erscheint eine Fehlermeldung mit Wiederholen-Button und einer allgemeinen Date-Idee; es werden keine Wetterdaten erfunden. Der Rest der App funktioniert unabhängig vom Wetterdienst.
 
 Optional: `API_PORT` ändert den Backend-Port beim gemeinsamen Start; `DB_PATH` wählt eine andere Datenbankdatei. Beispielsweise unter macOS/Linux: `API_PORT=3002 npm run dev`.
-
-## Prüfungsdemo
-
-1. Startseite erklären und „Los geht’s“ wählen.
-2. Studienort/Interesse filtern; auch eine leere Trefferliste und einen ungültigen Altersbereich zeigen.
-3. Filter zurücksetzen, Lea liken: Match erscheint. Noah liken: kein zusätzliches Match.
-4. Matches öffnen, Wetterdaten/Date-Ideen und Quellenangabe zeigen.
-5. Profil bearbeiten; Leerzeichen als Studiengang werden abgelehnt, gültige Angaben gespeichert.
-6. Seite neu laden: Daten bleiben erhalten. Anschließend Rückgängig und Demo-Reset zeigen.
-7. Datenfluss an `App.jsx`, `useDemo.js`, `server/app.js` und der Match-Abfrage in `database.js` erläutern.
-
-Zuordnung zu allen Bewertungskriterien und manuelle Prüfungen: [Prüfungscheckliste](docs/PRUEFUNGS-CHECKLISTE.md).
